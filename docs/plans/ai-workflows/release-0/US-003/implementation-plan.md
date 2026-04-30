@@ -53,7 +53,7 @@ Date: 2026-04-30
 - **Change:** Vitest + Testing Library tests for `FullscreenLayout` render behavior (no header/footer, children rendered, viewport fill class present).
 - **Expected outcome:** All tests pass, `pnpm vitest run` exits 0.
 - **AC coverage:** AC-1, AC-2
-- **Status:** [ ] Deferred — blocked on US-005 (vitest setup, SB-009)
+- **Status:** [x] Done
 
 ---
 
@@ -65,4 +65,4 @@ Date: 2026-04-30
 | `[BROWSER]` | Steps 2, 3 |
 | `[TEST]` | Step 4 (deferred) |
 
-Total active steps: 3 | Deferred: 1
+Total active steps: 4 | Deferred: 0

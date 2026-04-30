@@ -43,7 +43,7 @@ Date: 2026-04-30
 - **Files:** `app/(standard)/showcase/page.test.tsx` (create, pending US-005)
 - **Expected outcome:** `pnpm vitest run` exits 0.
 - **AC ref:** AC1, AC2
-- **Status:** ⏸ Deferred — blocked on US-005 (vitest setup not yet complete)
+- **Status:** [x] Done
 
 ---
 
