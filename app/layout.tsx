@@ -3,6 +3,7 @@ import { Geist_Mono, Public_Sans, Montserrat } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { DevNavPill } from "@/components/ui/dev-nav-pill"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        {process.env.NODE_ENV === "development" && <DevNavPill />}
       </body>
     </html>
   )
