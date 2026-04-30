@@ -74,6 +74,80 @@ rsync_all() {
   echo "synced: ${dst_dir#$ROOT_DIR/}/"
 }
 
+sync_instruction_rules_to_cursor() {
+  local src_dir="$1"
+  local dst_dir="$2"
+
+  if [[ ! -d "$src_dir" ]]; then
+    return 0
+  fi
+
+  mkdir -p "$dst_dir"
+
+  local src_file
+  for src_file in "$src_dir"/*.instructions.md; do
+    if [[ -f "$src_file" ]]; then
+      local src_base
+      src_base="$(basename "$src_file")"
+
+      local dst_base
+      dst_base="${src_base%.md}.mdc"
+
+      local dst_file
+      dst_file="$dst_dir/$dst_base"
+
+      local description
+      description="$(awk 'BEGIN { in_fm=0 } /^---$/ { if (in_fm == 0) { in_fm=1; next } else { exit } } in_fm == 1 && /^description:[[:space:]]*/ { sub(/^description:[[:space:]]*/, ""); gsub(/^"|"$/, ""); print; exit }' "$src_file")"
+
+      local apply_to
+      apply_to="$(awk 'BEGIN { in_fm=0 } /^---$/ { if (in_fm == 0) { in_fm=1; next } else { exit } } in_fm == 1 && /^applyTo:[[:space:]]*/ { sub(/^applyTo:[[:space:]]*/, ""); gsub(/^"|"$/, ""); print; exit }' "$src_file")"
+
+      local always_apply
+      always_apply="false"
+      if [[ -z "$apply_to" || "$apply_to" == "**" ]]; then
+        always_apply="true"
+      fi
+
+      {
+        echo "---"
+        if [[ -n "$description" ]]; then
+          echo "description: $description"
+        fi
+        echo "alwaysApply: $always_apply"
+        if [[ "$always_apply" == "false" && -n "$apply_to" ]]; then
+          echo "globs: $apply_to"
+        fi
+        echo "---"
+        echo
+        awk 'BEGIN { delim_count=0 } /^---$/ { delim_count++; next } delim_count >= 2 { print }' "$src_file"
+      } > "$dst_file"
+
+      # Clean up old unconverted format from previous sync behavior.
+      rm -f "$dst_dir/$src_base"
+
+      echo "synced: ${dst_file#$ROOT_DIR/}"
+    fi
+  done
+
+  if [[ "${AI_SYNC_DELETE:-0}" == "1" ]]; then
+    local dst_file
+    for dst_file in "$dst_dir"/*.instructions.mdc; do
+      if [[ -f "$dst_file" ]]; then
+        local base_name
+        base_name="$(basename "$dst_file")"
+
+        local src_name
+        src_name="${base_name%.mdc}.md"
+
+        if [[ ! -f "$src_dir/$src_name" ]]; then
+          rm -f "$dst_file"
+          echo "deleted: ${dst_file#$ROOT_DIR/}"
+        fi
+      fi
+    done
+  fi
+}
+
 # Shared by both Cursor and VS Code Copilot.
 copy_if_exists "$AI_DIR/agents/AGENTS.md" "$ROOT_DIR/AGENTS.md"
 
@@ -88,5 +162,6 @@ rsync_all "$AI_DIR/scripts" "$ROOT_DIR/.github/scripts"
 
 # Cursor project rules.
 rsync_filtered "$AI_DIR/cursor/rules" "$ROOT_DIR/.cursor/rules" "*.md" "*.mdc"
+sync_instruction_rules_to_cursor "$AI_DIR/instructions/files" "$ROOT_DIR/.cursor/rules"
 
 echo "AI customization sync complete."
