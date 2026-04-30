@@ -2,6 +2,10 @@
 
 This is a Next.js template with shadcn/ui.
 
+## Getting started docs
+
+- Starter contributor workflow: [docs/guides/starter-usage.md](docs/guides/starter-usage.md)
+
 ## Adding components
 
 To add components to your app, run the following command:
