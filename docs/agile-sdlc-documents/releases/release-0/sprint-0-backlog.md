@@ -1,0 +1,32 @@
+# Sprint-0 Backlog
+
+Release: REL-0
+Sprint name: Foundation Sprint
+Sprint dates: 2026-05-01 to 2026-05-14
+Goal statement: Establish the frontend boilerplate baseline with reusable layouts, component showcase, testing setup, and release readiness artifacts.
+Success criteria:
+- Core platform and routing foundation is stable.
+- Two layout patterns are available and demonstrated.
+- Component showcase page is published.
+- Testing Library is operational with representative tests.
+- Definition of Done and starter docs are documented.
+
+| Item ID | Story ID | Task | Owner | Estimate | Status | Dependency |
+|---|---|---|---|---|---|---|
+| SB-001 | US-001 | Finalize App Router, Shadcn, and Tailwind baseline configuration | TBD | 3 SP | Todo | None |
+| SB-002 | US-001 | Validate coding conventions via lint/build sanity checks | TBD | 2 SP | Todo | SB-001 |
+| SB-003 | US-002 | Implement reusable header-content-footer layout shell | TBD | 2 SP | Todo | SB-001 |
+| SB-004 | US-003 | Implement reusable fullscreen layout shell | TBD | 2 SP | Todo | SB-001 |
+| SB-005 | US-002 | Integrate standard layout into at least one reference page | TBD | 1 SP | Todo | SB-003 |
+| SB-006 | US-003 | Integrate fullscreen layout into at least one reference page | TBD | 1 SP | Todo | SB-004 |
+| SB-007 | US-004 | Create components showcase route and baseline page structure | TBD | 2 SP | Todo | SB-001 |
+| SB-008 | US-004 | Add representative examples for core UI primitives | TBD | 1 SP | Todo | SB-007 |
+| SB-009 | US-005 | Configure Testing Library and test command wiring | TBD | 2 SP | Todo | SB-001 |
+| SB-010 | US-005 | Add sample render and interaction tests for core components | TBD | 2 SP | Todo | SB-009 |
+| SB-011 | US-006 | Draft Definition of Done checklist for REL-0 | TBD | 1 SP | Todo | SB-002, SB-010 |
+| SB-012 | US-007 | Write starter usage docs for layout, showcase, and testing flow | TBD | 2 SP | Todo | SB-006, SB-008, SB-010 |
+
+## Capacity and Sequencing Notes
+- Sequence platform setup before layout, showcase, and test workstreams.
+- Run layout and showcase tasks in parallel after baseline completion.
+- Keep documentation and release criteria tasks near sprint end to reflect implemented reality.

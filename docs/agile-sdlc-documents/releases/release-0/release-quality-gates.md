@@ -1,0 +1,29 @@
+# Release Quality Gates
+
+Release: REL-0
+Date: 2026-04-30
+
+| Gate | Entry Criteria | Exit Criteria | Owner | Status | Evidence Link |
+|---|---|---|---|---|---|
+| Architecture | All relevant ADRs drafted and stakeholders notified | ADRs accepted or deferred with rationale documented | Eng Lead (TBD) | In Review | [architecture-decision-record.md](architecture-decision-record.md) |
+| Testing | Test plan approved and Testing Library baseline configured | No blocker/critical defects open; TC-001 to TC-009 representative tests pass; coverage documented | QA Lead (TBD) | Planned | [sprint-0-backlog.md](sprint-0-backlog.md#sb-009-us-005-configure-testing-library-and-test-command-wiring), [user-story-and-acceptance-criteria.md](user-story-and-acceptance-criteria.md#us-005-linked-epic-epic-004) |
+| Code Quality | Linting and formatting standards committed; baseline build validated | No lint or build errors; baseline code standards enforced in CI | Tech Lead (TBD) | Planned | [sprint-0-backlog.md](sprint-0-backlog.md#sb-002-us-001-validate-coding-conventions-via-lintbuild-sanity-checks) |
+| Documentation | Starter docs and Definition of Done drafted | All docs reviewed; Definition of Done checklist published and accepted by stakeholders | Documentation Owner (TBD) | Planned | [sprint-0-backlog.md](sprint-0-backlog.md#sb-012-us-007-write-starter-usage-docs-for-layout-showcase-and-testing-flow), [user-story-and-acceptance-criteria.md](user-story-and-acceptance-criteria.md#us-006-linked-epic-epic-005) |
+| Delivery Readiness | All epics and stories marked complete; traceability matrix populated | No open blockers; go/no-go decision criteria met; release charter signed off | Release Manager (TBD) | Planned | [backlog-traceability.md](backlog-traceability.md) |
+| Stakeholder Sign-Off | Architecture and quality gate evidence compiled | All gate owners and release decision owner approve release | Decision Owner (TBD) | Planned | All evidence links above |
+
+## Gate Flow and Dependencies
+1. **Architecture gate** opens immediately upon ADR draft completion (entry criteria met).
+2. **Testing gate** depends on Testing Library baseline (SB-009) being operational.
+3. **Code Quality gate** requires lint/build validation (SB-002) to pass.
+4. **Documentation gate** requires all starter docs (SB-012) and Definition of Done (SB-011) to be documented.
+5. **Delivery Readiness gate** aggregates traceability from all active gates.
+6. **Stakeholder Sign-Off** is the final control gate and requires approval from all gate owners and the Release Decision Owner.
+
+## Release Charter Link
+For broader REL-0 release context (business objectives, scope, risks, dates), see [Release Charter](release-charter.md) (to be created during release planning).
+
+## Audit Trail
+- This Quality Gates document is the authoritative reference for release-0 readiness evaluation.
+- Evidence artifacts must remain stable once a gate has transitioned to "In Review" or "Approved".
+- Any ADR deferrals or evidence updates must be tracked in the linked documents with timestamp and owner attribution.
