@@ -12,8 +12,12 @@ Source: initial feature list ideas (boilerplate)
 | Medium | EPIC-004 | Testing Library Setup | Enable Testing Library-based unit/integration test foundation for React components to improve confidence in refactoring and release quality gates. | 5 SP | EPIC-001 | Planned |
 | Medium | EPIC-005 | Definition of Done for Boilerplate Release | Define and publish completion criteria (linting, build checks, smoke tests, documentation completeness) to make release readiness objective and repeatable. | 2 SP | EPIC-002, EPIC-003, EPIC-004 | Planned |
 | Low | EPIC-006 | Starter Documentation and Usage Guide | Provide concise setup and usage documentation for layouts, components, and tests to reduce onboarding time and implementation ambiguity. | 3 SP | EPIC-002, EPIC-003, EPIC-004 | Planned |
+| High | EPIC-007 | Polished Fullscreen Landing Page | Replace the bare fullscreen placeholder with a visually complete landing page (hero, feature cards, stack badge strip) that immediately communicates the boilerplate's value and aesthetic. | 5 SP | EPIC-001, EPIC-002 | Planned |
+| Medium | EPIC-008 | Developer Navigation Overlay | Provide a dev-only floating nav pill listing all sample routes so contributors can navigate the boilerplate without modifying code or remembering URLs. | 2 SP | EPIC-002 | Planned |
+| High | EPIC-009 | Expanded Component Showcase | Extend the showcase page with all 11 additional shadcn components most commonly needed in production projects, covering form, feedback, layout, and navigation patterns. | 8 SP | EPIC-003 | Planned |
 
 ## Notes
 - SP = Story Points.
 - Prioritization rationale: establish core platform first, then extensibility and quality, followed by adoption/documentation.
 - Backlog is intentionally outcome-oriented and release-scoped for REL-0 planning.
+- EPIC-007, EPIC-008, EPIC-009 added on 2026-04-30 from planned enhancements in `initial-feature-list-ideas.md`.

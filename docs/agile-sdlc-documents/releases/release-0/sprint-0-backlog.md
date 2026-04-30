@@ -25,8 +25,21 @@ Success criteria:
 | SB-010 | US-005 | Add sample render and interaction tests for core components | TBD | 2 SP | Todo | SB-009 |
 | SB-011 | US-006 | Draft Definition of Done checklist for REL-0 | TBD | 1 SP | Todo | SB-002, SB-010 |
 | SB-012 | US-007 | Write starter usage docs for layout, showcase, and testing flow | TBD | 2 SP | Todo | SB-006, SB-008, SB-010 |
+| SB-013 | US-008 | Build hero section: headline, subheadline, and primary + outline CTA buttons | TBD | 2 SP | Todo | SB-001 |
+| SB-014 | US-009 | Build feature cards row with icon, title, and description per card | TBD | 2 SP | Todo | SB-001 |
+| SB-015 | US-010 | Build stack badge strip with technology pills (Next.js, React, TypeScript, Tailwind, shadcn/ui) | TBD | 1 SP | Todo | SB-001 |
+| SB-016 | US-008, US-009, US-010 | Compose hero, cards, and badge strip into fullscreen-demo route | TBD | 1 SP | Todo | SB-013, SB-014, SB-015 |
+| SB-017 | US-011 | Implement floating dev nav pill component gated by NODE_ENV | TBD | 2 SP | Todo | SB-001 |
+| SB-018 | US-012 | Install new shadcn components via CLI (Input, Label, Badge, Card, Dialog, Select, Tabs, Sonner, Skeleton, Avatar, Tooltip, Separator) | TBD | 2 SP | Todo | SB-001 |
+| SB-019 | US-012 | Add showcase sections for high-priority components: Input+Label, Badge, Card, Dialog | TBD | 3 SP | Todo | SB-018 |
+| SB-020 | US-012 | Add showcase sections for medium-priority components: Select, Tabs, Sonner, Skeleton | TBD | 3 SP | Todo | SB-018 |
+| SB-021 | US-012 | Add showcase sections for low-priority components: Avatar, Tooltip, Separator | TBD | 2 SP | Todo | SB-018 |
+| SB-022 | US-012 | Add render and interaction tests for new showcase sections | TBD | 2 SP | Todo | SB-019, SB-020, SB-021 |
 
 ## Capacity and Sequencing Notes
 - Sequence platform setup before layout, showcase, and test workstreams.
 - Run layout and showcase tasks in parallel after baseline completion.
 - Keep documentation and release criteria tasks near sprint end to reflect implemented reality.
+- Landing page (SB-013–SB-016) can run in parallel with showcase expansion (SB-018–SB-021).
+- Dev nav pill (SB-017) is a standalone low-risk task that can be picked up any time after SB-001.
+- SB-022 (showcase tests) must follow all showcase section tasks.

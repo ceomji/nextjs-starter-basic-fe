@@ -66,6 +66,59 @@ Date: 2026-04-30
 - Linked ADRs: ADR-006
 - Linked Test Cases: TC-009
 
+---
+
+## US-008 (Linked Epic: EPIC-007)
+- Story: As a developer evaluating the boilerplate, I want a polished hero section on the fullscreen landing page, so that the stack and purpose of the project are immediately clear without reading documentation.
+- Acceptance Criteria:
+  - Given the fullscreen landing page, when rendered, then a prominent headline, subheadline, and two CTAs (primary and outline variant) are visible.
+  - Given the CTA buttons, when interacted with, then they navigate to the expected routes (e.g., showcase, about).
+  - Given mobile and desktop viewports, when the hero section is rendered, then layout and typography remain legible and well-proportioned.
+- Linked ADRs: ADR-007
+- Linked Test Cases: TC-010
+
+## US-009 (Linked Epic: EPIC-007)
+- Story: As a developer evaluating the boilerplate, I want a feature cards row on the fullscreen landing page, so that the boilerplate's core capabilities are scannable at a glance.
+- Acceptance Criteria:
+  - Given the fullscreen landing page, when rendered, then 3–4 cards are displayed each with an icon, title, and short description.
+  - Given the feature cards, when viewed on mobile, then cards stack vertically and remain readable.
+  - Given placeholder content in each card, when a project adopts the boilerplate, then the card content is easy to swap without restructuring the layout.
+- Linked ADRs: ADR-007
+- Linked Test Cases: TC-011
+
+## US-010 (Linked Epic: EPIC-007)
+- Story: As a developer evaluating the boilerplate, I want a stack badge strip on the fullscreen landing page, so that the technology choices are communicated at a glance without needing to inspect the codebase.
+- Acceptance Criteria:
+  - Given the fullscreen landing page, when rendered, then a horizontal strip of technology pills is visible (Next.js, React, TypeScript, Tailwind, shadcn/ui).
+  - Given the badge strip, when rendered on narrow viewports, then the pills wrap or scroll gracefully without overflow.
+  - Given the pills, when inspected, then each uses a consistent visual style (badge or chip) from the existing shadcn design system.
+- Linked ADRs: ADR-007
+- Linked Test Cases: TC-012
+
+## US-011 (Linked Epic: EPIC-008)
+- Story: As a developer using the boilerplate locally, I want a floating dev nav pill that lists all sample routes, so that I can explore every demo page without memorizing URLs or modifying code.
+- Acceptance Criteria:
+  - Given the app running in `NODE_ENV=development`, when any page is loaded, then a floating pill overlay is visible with links to all sample routes.
+  - Given the app running in `NODE_ENV=production`, when any page is loaded, then the floating nav pill is not rendered and leaves no visible trace.
+  - Given the floating pill, when a route link is clicked, then navigation occurs to the correct page.
+  - Given the floating pill's position, when content behind it needs to be accessed, then the pill does not obstruct primary page content (fixed to a non-intrusive corner).
+- Linked ADRs: ADR-008
+- Linked Test Cases: TC-013
+
+## US-012 (Linked Epic: EPIC-009)
+- Story: As a contributor, I want the components showcase page extended with all commonly-needed shadcn components, so that I have a complete living reference for form, feedback, layout, and navigation patterns.
+- Acceptance Criteria:
+  - Given the showcase page, when rendered, then sections exist for all 11 new components: `Input`+`Label`, `Badge`, `Card`, `Dialog`, `Select`, `Tabs`, `Sonner`, `Skeleton`, `Avatar`, `Tooltip`, and `Separator`.
+  - Given each new showcase section, when reviewing, then at least one representative example is shown with a usage label.
+  - Given the `Dialog` component, when the trigger is activated, then the dialog opens and closes correctly.
+  - Given the `Tabs` component, when a tab is selected, then the corresponding panel content is displayed.
+  - Given the `Sonner` (toast) component, when the trigger is activated, then a toast notification appears and auto-dismisses.
+  - Given all new components, when the showcase page is built, then no TypeScript or lint errors are introduced.
+- Linked ADRs: ADR-003
+- Linked Test Cases: TC-014, TC-015
+
+---
+
 ## Story-to-Epic Traceability
 | Story ID | Epic ID |
 |---|---|
@@ -76,3 +129,8 @@ Date: 2026-04-30
 | US-005 | EPIC-004 |
 | US-006 | EPIC-005 |
 | US-007 | EPIC-006 |
+| US-008 | EPIC-007 |
+| US-009 | EPIC-007 |
+| US-010 | EPIC-007 |
+| US-011 | EPIC-008 |
+| US-012 | EPIC-009 |
