@@ -1,0 +1,9 @@
+---
+description: Frontend and Next.js coding standards
+alwaysApply: false
+globs: app/**/*.{ts,tsx},components/**/*.{ts,tsx},hooks/**/*.{ts,tsx},lib/**/*.ts
+---
+
+- Use functional React components and TypeScript types for props.
+- Prefer utility-first styling patterns already used in the repository.
+- Keep components cohesive and avoid mixing unrelated concerns.
