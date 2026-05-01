@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { cn } from "@/lib/utils"
 
 export function Header({ className }: { className?: string }) {
@@ -13,12 +15,12 @@ export function Header({ className }: { className?: string }) {
           Next.js Starter
         </span>
         <nav className="ml-auto flex items-center gap-4 text-sm text-muted-foreground">
-          <a href="/" className="transition-colors hover:text-foreground">
+          <Link href="/" className="transition-colors hover:text-foreground">
             Home
-          </a>
-          <a href="/about" className="transition-colors hover:text-foreground">
+          </Link>
+          <Link href="/about" className="transition-colors hover:text-foreground">
             About
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

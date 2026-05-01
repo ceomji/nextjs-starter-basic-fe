@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { StackBadgeStrip } from "@/components/ui/stack-badge-strip"
+import { StackBadgeStrip } from "./(fullscreen)/fullscreen-demo/_components/stack-badge-strip"
 
 export default function Page() {
   return (

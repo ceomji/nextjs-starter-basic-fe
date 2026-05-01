@@ -1,6 +1,6 @@
-import { FeatureCards } from "@/components/ui/feature-cards"
-import { Hero } from "@/components/ui/hero"
-import { StackBadgeStrip } from "@/components/ui/stack-badge-strip"
+import { FeatureCards } from "./_components/feature-cards"
+import { Hero } from "./_components/hero"
+import { StackBadgeStrip } from "./_components/stack-badge-strip"
 
 export default function FullscreenDemoPage() {
   return (
