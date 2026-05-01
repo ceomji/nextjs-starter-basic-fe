@@ -25,6 +25,11 @@ This document defines the exact sequence the agent follows when the `sprint-work
 4. **Codebase audit**
    - Scan the source tree for existing files relevant to the story (layouts, components, routes, test files)
    - Note what already exists versus what needs to be created
+   - Classify component placement during audit:
+     - `components/ui` for shadcn primitives only
+     - `components/shared` for reusable non-primitives
+     - `app/<feature>/_components` for feature-specific components (default colocation pattern)
+     - `features/<feature>/...` only when feature scope justifies a scalable domain module
 
 5. **Write context audit file**
    - Create `docs/plans/ai-workflows/[release]/[story_id]/context-audit.md`
@@ -47,6 +52,7 @@ This document defines the exact sequence the agent follows when the `sprint-work
    - Break each task into discrete, independently-verifiable implementation steps
    - Each step must declare: what changes, which files, expected outcome, and which gate(s) apply
    - Steps are ordered to respect intra-story dependencies
+   - Include a placement-decision checkpoint for any component move or new component creation
 
 8. **Assign gates to steps**
    - `[SHADCN]` — step introduces or modifies a UI component
@@ -143,3 +149,13 @@ docs/plans/ai-workflows/
 | `[SHADCN]` | Adding/modifying UI components | `pnpm dlx shadcn@latest search/add`, apply shadcn skill rules |
 | `[BROWSER]` | New/modified route or interactive flow | Browser tool: open route, screenshot, inspect, interact |
 | `[TEST]` | Logic changes or task completion | Write/update Vitest tests → `pnpm vitest run` → assert 0 failures |
+
+## Folder-Structure Decision Rules
+
+Use these rules whenever planning or executing component placement:
+
+1. Keep `components/ui` limited to shadcn primitives and primitive wrappers.
+2. Move non-primitive reusable components to `components/shared`.
+3. Colocate feature-only components in `app/<feature>/_components` by default.
+4. Use `features/<feature>/` when the feature has dedicated internal layers (`components`, `hooks`, `types`, `api`) and is expected to scale.
+5. Record classification and rationale in the implementation plan for auditability.

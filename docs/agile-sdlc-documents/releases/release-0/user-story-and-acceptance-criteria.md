@@ -117,6 +117,45 @@ Date: 2026-04-30
 - Linked ADRs: ADR-003
 - Linked Test Cases: TC-014, TC-015
 
+## US-013 (Linked Epic: EPIC-010)
+- Story: As a frontend developer maintaining the boilerplate, I want code quality and shadcn/ui compliance issues resolved across the component library, so that the project serves as a reliable, idiomatic reference for downstream teams.
+- Acceptance Criteria:
+  - **RSC Compliance — Remove unnecessary `"use client"` directives:**
+    - Given `label.tsx`, `separator.tsx`, and `avatar.tsx`, when reviewed, then `"use client"` is removed from each file because they are pure Radix primitive wrappers with no browser APIs, hooks, or event handlers.
+    - Given the components after the change, when rendered in an RSC context, then no hydration errors or client-boundary warnings appear.
+  - **Next.js navigation — Replace native `<a>` tags with `<Link>`:**
+    - Given the `Header` component, when rendered, then all internal navigation links use Next.js `<Link>` instead of native `<a href>` elements.
+    - Given a page transition triggered from the header, when clicked, then client-side navigation occurs with prefetching (no full page reload).
+  - **Icon pattern compliance — Remove hardcoded `size-*` from icons inside shadcn components:**
+    - Given icons rendered inside `SelectTrigger`, `Toaster`, and `DialogContent`, when inspected, then no manual `size-4` or `className="size-4"` is applied directly on the icon element; the component's own CSS governs sizing.
+    - Given a Button containing an icon, when rendered, then the icon uses `data-icon="inline-start"` or `data-icon="inline-end"` as appropriate.
+  - **Component placement compliance — Move non-primitives out of `components/ui`:**
+    - Given files in `components/ui`, when audited, then only shadcn primitives remain in that folder.
+    - Given a non-primitive component that is reusable across pages/features, when relocated, then it is moved to `components/shared` and imports are updated.
+    - Given a non-primitive component used only by one route or feature, when relocated, then it is moved to that feature's local components folder (for example `app/<feature>/_components`) and imports are updated.
+    - Given relocation is complete, when `pnpm test`, lint, and build checks run, then no regressions are introduced.
+- Linked ADRs: ADR-001, ADR-002, ADR-003
+- Linked Test Cases: TC-015, TC-016, TC-017
+
+## US-014 (Linked Epic: EPIC-011)
+- Story: As a frontend developer scaling feature delivery, I want a clear folder-structure standard for component colocation, so that shadcn primitives stay cleanly separated from app-specific components and feature code remains maintainable.
+- Acceptance Criteria:
+  - **Primitive boundary — `components/ui` only contains shadcn primitives:**
+    - Given any file in `components/ui`, when audited, then it is a shadcn primitive or primitive wrapper only.
+    - Given a non-primitive component is discovered in `components/ui`, when classified, then it is relocated based on ownership and reuse scope.
+  - **Reusable component placement — shared location:**
+    - Given a component reused across routes or features, when relocated, then it is moved to `components/shared` and all imports are updated.
+  - **Feature-specific placement — colocation first:**
+    - Given a component used by one route or feature, when relocated, then it is colocated in that feature using Next.js private folders such as `app/<feature>/_components`.
+    - Given the private folder pattern is used, when the app builds and routes are inspected, then private folders are ignored by the router and do not create route segments.
+  - **Scalable alternative — features directory pattern:**
+    - Given a larger feature with dedicated components, hooks, types, and api modules, when scoped for scaling, then it may be organized under `features/<feature>/...` and imported from route files in `app/`.
+    - Given the features directory pattern is adopted for a feature, when reviewed, then route files remain thin and primarily compose from `features/<feature>` modules.
+  - **Migration safety:**
+    - Given relocation is complete, when test/lint/build checks run, then no regressions are introduced.
+- Linked ADRs: ADR-003, ADR-006
+- Linked Test Cases: TC-018
+
 ---
 
 ## Story-to-Epic Traceability
@@ -134,3 +173,5 @@ Date: 2026-04-30
 | US-010 | EPIC-007 |
 | US-011 | EPIC-008 |
 | US-012 | EPIC-009 |
+| US-013 | EPIC-010 |
+| US-014 | EPIC-011 |

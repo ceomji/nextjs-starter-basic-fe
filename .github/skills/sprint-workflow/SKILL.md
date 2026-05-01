@@ -63,6 +63,14 @@ The workflow embeds three categories of validation gate. When a step triggers on
 | **Browser gate** | Any step that produces or modifies a rendered page or interactive flow | Use browser tools to open the route, capture screenshot, verify visual output and interactions |
 | **Test gate** | Any step that touches logic, data flow, or completes a full story task | Run `pnpm vitest run` and confirm zero failures before marking step done |
 
+## Planning Considerations
+
+- **Component placement boundary:** Treat `components/ui` as shadcn primitive territory only.
+- **Colocation default:** When planning feature-specific UI, default to Next.js private folder colocation (`app/<feature>/_components`).
+- **Reusable component placement:** If a component is used across multiple routes/features, plan it under `components/shared`.
+- **Scalable feature option:** For larger domains, plan a `features/<feature>/` module (`components`, `hooks`, `types`, `api`) and keep route files thin.
+- **Decision capture:** The implementation plan should explicitly state why each moved component is classified as primitive, shared, or feature-specific.
+
 ## Workflow Phases
 
 See [WORKFLOW.md](./WORKFLOW.md) for the detailed step-by-step execution model.

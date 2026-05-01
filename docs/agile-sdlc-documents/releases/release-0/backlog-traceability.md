@@ -27,10 +27,17 @@ Date: 2026-04-30
 | EPIC-009 | US-012 | SB-020 | ADR-003 | TC-014 | Planned |
 | EPIC-009 | US-012 | SB-021 | ADR-003 | TC-014 | Planned |
 | EPIC-009 | US-012 | SB-022 | ADR-003 | TC-014, TC-015 | Planned |
+| EPIC-010 | US-013 | SB-023 | ADR-001 | TC-016 | Planned |
+| EPIC-010 | US-013 | SB-024 | ADR-002 | TC-016 | Planned |
+| EPIC-010 | US-013 | SB-025 | ADR-003 | TC-016 | Planned |
+| EPIC-010 | US-013 | SB-026 | ADR-003 | TC-017 | Planned |
+| EPIC-011 | US-014 | SB-027 | ADR-006 | TC-018 | Planned |
+| EPIC-011 | US-014 | SB-028 | ADR-003 | TC-018 | Planned |
+| EPIC-011 | US-014 | SB-029 | ADR-006 | TC-018 | Planned |
 
 ## Coverage Summary
-- Epic coverage: EPIC-001 to EPIC-009 mapped.
-- Story coverage: US-001 to US-012 mapped.
-- Task coverage: SB-001 to SB-022 mapped.
+- Epic coverage: EPIC-001 to EPIC-011 mapped.
+- Story coverage: US-001 to US-014 mapped.
+- Task coverage: SB-001 to SB-029 mapped.
 - ADR coverage: ADR-001 to ADR-008 mapped.
-- Test coverage: TC-001 to TC-015 represented through story-task mappings.
+- Test coverage: TC-001 to TC-018 represented through story-task mappings.
